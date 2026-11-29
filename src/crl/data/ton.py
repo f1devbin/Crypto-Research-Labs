@@ -42,7 +42,11 @@ def raw(addr: str) -> str:
     a = addr.strip()
     if ":" in a:
         wc, h = a.split(":", 1)
-        return f"{int(wc)}:{h.lower()}"
+        try:
+            wc_i = int(wc)
+        except ValueError:
+            raise ValueError(f"not a TON address: {addr}")
+        return f"{wc_i}:{h.lower()}"
     b = base64.urlsafe_b64decode(a + "=" * (-len(a) % 4))
     if len(b) != 36:
         raise ValueError(f"not a TON address: {addr}")
@@ -80,7 +84,11 @@ def deposits(account: str, pause: float = 1.1, max_pages: int | None = None) -> 
         pages += 1
         if len(msgs) < PAGE or not fresh or (max_pages and pages >= max_pages):
             return out
-        end = min(int(m["created_lt"]) for m in msgs)
+        new_end = min(int(m["created_lt"]) for m in msgs)
+        if end is not None and new_end >= end:
+            log.warning("ton: cursor stopped moving at page %d", pages)
+            return out
+        end = new_end
         if pages % 10 == 0:
             log.info("ton: %d pages, %d transfers, back to %s", pages, len(out),
                      pd.Timestamp(int(msgs[-1]["created_at"]), unit="s").date())

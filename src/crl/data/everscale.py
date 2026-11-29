@@ -72,6 +72,7 @@ def paged(queries: dict[str, tuple[str, str]]) -> dict[str, list[dict]]:
     rnd = 0
     while pending:
         rnd += 1
+        before = dict(cursor)
         nxt = []
         for chunk in _chunks(pending, BATCH):
             parts = []
@@ -90,7 +91,12 @@ def paged(queries: dict[str, tuple[str, str]]) -> dict[str, list[dict]]:
                 if page["pageInfo"]["hasNextPage"]:
                     cursor[k] = page["pageInfo"]["endCursor"]
                     nxt.append(k)
-        if rnd % 20 == 0 or not nxt:
+        if not nxt:
+            break
+        if not any(cursor[k] != before.get(k) for k in nxt):
+            log.warning("everscale: cursors stopped advancing at round %d", rnd)
+            break
+        if rnd % 20 == 0:
             log.info("everscale: round %d, %d still paging", rnd, len(nxt))
         pending = nxt
     return out

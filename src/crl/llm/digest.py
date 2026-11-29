@@ -96,11 +96,7 @@ def _why(e: Exception) -> str:
     """Short, secret-free reason for a failed model call (shown in meta.json and the job summary)."""
     import urllib.error
     if isinstance(e, urllib.error.HTTPError):
-        try:
-            body = e.read().decode("utf-8", "replace")[:200]
-        except Exception:
-            body = ""
-        return f"HTTP {e.code}: {body}".strip()
+        return f"HTTP {e.code} {e.reason}".strip()
     return f"{type(e).__name__}: {e}"[:200]
 
 
