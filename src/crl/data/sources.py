@@ -11,6 +11,7 @@ import json
 import logging
 import os
 import time
+from urllib.parse import urlparse
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -206,6 +207,13 @@ def _recent_funding(symbol: str) -> list:
 
 
 COINMETRICS = "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
+_COINMETRICS_HOST = urlparse(COINMETRICS).netloc
+
+
+def _safe_next(url: str) -> str | None:
+    """A Coin Metrics page cursor is only followed when it stays on the same https host."""
+    p = urlparse(url)
+    return url if p.scheme == "https" and p.netloc == _COINMETRICS_HOST else None
 FLOW_ASSETS = ("btc", "eth")
 REVISE_DAYS = 14
 
@@ -252,9 +260,10 @@ def fetch_exchange_flows(datasets: Path | None = None) -> FetchReport:
             rows[(day, d["asset"])] = {"date": day, "asset": d["asset"], "inflow": d["FlowInExNtv"],
                                        "outflow": d["FlowOutExNtv"]}
             got += 1
-        if not body.get("next_page_url"):
+        nxt = _safe_next(body.get("next_page_url") or "")
+        if not nxt:
             break
-        url = body["next_page_url"]
+        url = nxt
     if got:
         out = io.StringIO()
         w = csv.DictWriter(out, fieldnames=["date", "asset", "inflow", "outflow"], lineterminator="\n")
