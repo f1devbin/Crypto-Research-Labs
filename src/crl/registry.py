@@ -90,7 +90,12 @@ def validate(h: Hypothesis) -> list[str]:
     for k in ("fee", "universe", "criterion"):
         if k not in spec:
             errs.append(f"spec.{k} is required")
-    if not 0 <= float(spec.get("fee", 0)) < 0.05:
+    try:
+        fee = float(spec.get("fee", 0))
+    except (TypeError, ValueError):
+        errs.append("spec.fee must be a number")
+        fee = 0
+    if not 0 <= fee < 0.05:
         errs.append("spec.fee must be a fraction per side, e.g. 0.001")
     rules = ([spec.get("rule")] if kind == "timing_rule" else
              [] if kind == "cross_section" else list((spec.get("candidates") or {}).values()))
@@ -348,4 +353,8 @@ def is_due(h: Hypothesis, today: dt.date, root: Path = RESULTS_DIR) -> bool:
     every = h.get("retest_every_days")
     if not every:
         return False
-    return (today - dt.date.fromisoformat(last["run_at"][:10])).days >= int(every)
+    try:
+        every_days = int(every)
+    except (TypeError, ValueError):
+        return False
+    return (today - dt.date.fromisoformat(last["run_at"][:10])).days >= every_days

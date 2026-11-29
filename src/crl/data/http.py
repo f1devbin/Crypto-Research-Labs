@@ -34,7 +34,7 @@ class HttpResult:
         return self.status == 200 and bool(self.body)
 
 
-def get(url: str, timeout: int = 60, retries: int = 3) -> HttpResult:
+def get(url: str, timeout: int = 60, retries: int = 3, max_bytes: int = 64 * 1024 * 1024) -> HttpResult:
     """GET with retries. http(s) only, at most 5 redirects, each re-checked for scheme.
 
     404/451/403/429 are returned immediately: retrying does not help.
@@ -48,7 +48,11 @@ def get(url: str, timeout: int = 60, retries: int = 3) -> HttpResult:
             try:
                 req = urllib.request.Request(current, headers={"User-Agent": USER_AGENT})
                 with _OPENER.open(req, timeout=timeout) as r:
-                    return HttpResult(r.status, r.read())
+                    body = r.read(max_bytes + 1)
+                    if len(body) > max_bytes:
+                        log.warning("response exceeds %d bytes for %s", max_bytes, current)
+                        return HttpResult(0, b"")
+                    return HttpResult(r.status, body)
             except urllib.error.HTTPError as e:
                 if e.code in (403, 404, 429, 451):
                     return HttpResult(e.code, b"")
