@@ -5,6 +5,11 @@ stored with every result (`engine_version` in `results/*/latest.json`).
 
 ## [Unreleased]
 
+### Fixed
+- Security: markdown links in the digest and rationale can no longer inject `javascript:`/`data:` URLs or break
+  out of the `href` attribute (`quote=True` + a scheme allow-list in `src/crl/course.py`), and every page now
+  carries a Content-Security-Policy (`src/crl/site_render.py`).
+
 ### Added
 - H-034…H-037 registered 2026-11-04, before any run: the monthly LLM proposals of 2026-11-01, widened to every
   coin (rule 7). H-034 holds coins while 7-day stablecoin growth is above its 2-year 80th percentile; H-035 shorts

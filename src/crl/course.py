@@ -885,18 +885,27 @@ _INLINE = [
     (re.compile(r"`([^`]+)`"), r"<code>\1</code>"),
     (re.compile(r"\*\*(.+?)\*\*"), r"<strong>\1</strong>"),
     (re.compile(r"(?<!\*)\*([^*]+)\*(?!\*)"), r"<em>\1</em>"),
-    (re.compile(r"\[([^\]]+)\]\(([^)]+)\)"), r'<a href="\2">\1</a>'),
 ]
+_LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+_HTTP = re.compile(r"^https?://", re.I)
+_DANGEROUS = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
 
 
 _NUM = re.compile(r"^\d+\. ")
 
 
+def _link(m):
+    label, href = m.group(1), m.group(2).strip()
+    if not _HTTP.match(href) and _DANGEROUS.match(href):
+        return m.group(0)  # javascript:/data:/vbscript:/file: or //evil — keep it as plain text
+    return f'<a href="{href}">{label}</a>'
+
+
 def _inline(s: str) -> str:
-    s = html.escape(s, quote=False)
+    s = html.escape(s, quote=True)  # escape " so a URL cannot break out of the href attribute
     for rx, rep in _INLINE:
         s = rx.sub(rep, s)
-    return s
+    return _LINK.sub(_link, s)
 
 
 def md_to_html(md: str, flow_html: str = "") -> str:
