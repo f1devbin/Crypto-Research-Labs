@@ -235,3 +235,9 @@ Security issues: see [SECURITY.md](SECURITY.md). Please report them privately, n
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+## По-русски
+
+Открытые предрегистрированные бэктесты крипто-стратегий: скользящие средние, моментум, Fear & Greed, walk-forward. Воспроизводимые исследования без торговых сигналов.
