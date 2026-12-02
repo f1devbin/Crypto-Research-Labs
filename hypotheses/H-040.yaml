@@ -1,0 +1,40 @@
+id: H-040
+title: 'Fast/slow SMA cross: long when 10‑day SMA > 30‑day SMA'
+status: draft
+family: trend
+created: '2026-12-02'
+author: llm:openai/gpt-oss-120b
+retest_every_days: 90
+rationale: A short‑term SMA crossing above a longer‑term SMA signals a shift to bullish momentum; the
+  10/30 combo balances responsiveness and noise.
+spec:
+  kind: timing_rule
+  rule:
+    type: sma_cross
+    fast: 10
+    slow: 30
+  mode: long_flat
+  fee: 0.001
+  universe:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+  - BNBUSDT
+  - XRPUSDT
+  - ADAUSDT
+  - LTCUSDT
+  - LINKUSDT
+  - DOGEUSDT
+  - XLMUSDT
+  - TRXUSDT
+  periods:
+  - name: oos
+    start: '2022-01-01'
+  significance:
+    method: circular_shift
+    n: 2000
+    alpha: 0.0038
+  criterion:
+    min_wins:
+      oos: 1
+    require_significance: true
