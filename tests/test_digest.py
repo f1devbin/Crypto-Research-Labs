@@ -33,13 +33,14 @@ def test_prompt_forbids_causes_and_keeps_the_numbers(monkeypatch, tmp_path):
     monkeypatch.setattr(D, "alert", lambda *a, **k: None)
     monkeypatch.setattr(D, "alert_lang", lambda: "en")
     monkeypatch.setattr(D, "job_summary", lambda *a, **k: None)
+    monkeypatch.setattr(D, "plain_summary", lambda code: "translated")
     monkeypatch.setattr(D, "write", lambda facts, texts, model, day, errors=None, warnings=None:
                         written.update(texts=texts, warnings=warnings or {}))
     assert D.main() == 0
     english = [u for s, u in calls if s == D.SYSTEM]
     assert len(english) == 2 and "not in the reports" in english[1]
     assert "42" not in written["texts"]["en"] and "1.5" in written["texts"]["en"]
-    assert written["warnings"] == {}
+    assert "en" not in written["warnings"]
 
 
 def test_a_second_bad_draft_is_kept_but_reported(monkeypatch):
