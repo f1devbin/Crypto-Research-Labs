@@ -41,8 +41,10 @@ Bad: "Fees fell because traders left the market." Good: "Fees fell to 0.2 % from
 Bad: "Stablecoin inflows pushed BTC up." Good: "Stablecoin growth was 1.2 %, BTC rose 3.4 % the same week."
 """
 
-TRANSLATE = """Translate the user's text into {lang}. Keep every number, sign, percent, ticker and hypothesis id
-exactly as written, keep the paragraph and "- " line structure, add nothing, omit nothing. Output only the translation."""
+TRANSLATE = """Translate the user's text into {lang}. Translate every word into {lang}: do not leave any English
+words except tickers in CAPITAL LETTERS (BTC, USDT, USDC, EVER, GRAM, ...) and ids like H-0xx. Keep every number,
+sign and percent exactly as written, keep the paragraph and "- " line structure, add nothing, omit nothing.
+Output only the translation."""
 
 DIGEST_DIR = REPORTS_DIR / "digest"
 
@@ -58,6 +60,32 @@ def _invented(text: str, facts: str) -> list[str]:
     """Numbers in the draft that do not appear in the facts. The weekly text must never invent one."""
     known = _numbers(facts)
     return sorted({n for n in _numbers(text) if n not in known})
+
+
+_EN_LEFTOVER = re.compile(
+    r"\b(the|and|is|are|was|were|of|to|in|for|on|with|at|by|from|it|this|that|as|a|an"
+    r"|below|above|reads|shows|showing|week|not|proof|either|nothing|growth|supply|carry"
+    r"|classified|placed|indicating|tested|locked|before|data|change|changed|index|withdrawals|normal)\b",
+    re.I)
+
+
+def _english_left(text: str) -> list[str]:
+    """English words that survived a translation; tickers and H-ids are not in this list."""
+    return sorted({w.lower() for w in _EN_LEFTOVER.findall(text)})
+
+
+def _no_english_note(lang: str) -> str:
+    return ("\n\nYour translation still contains English words. Rewrite it entirely in " + lang +
+            ", leaving only tickers (BTC, USDT, ...) and ids like H-0xx in Latin letters.")
+
+
+def _translate(code: str, english: str) -> tuple[str, bool]:
+    """(translation, still_has_english). One corrective retry when English words survive."""
+    name = LANG_NAMES[code]
+    out = client.complete(TRANSLATE.format(lang=name), english, 4000)
+    if _english_left(out):
+        out = client.complete(TRANSLATE.format(lang=name), english + _no_english_note(name), 4000)
+    return out, bool(_english_left(out))
 
 
 
@@ -194,7 +222,13 @@ def main() -> int:
             if code == "en" or "en" not in texts:
                 continue
             try:
-                texts[code] = client.complete(TRANSLATE.format(lang=LANG_NAMES[code]), texts["en"], 4000)
+                texts[code], still_en = _translate(code, texts["en"])
+                if still_en:
+                    fallback = plain_summary(code)
+                    texts[code] = fallback or texts[code]
+                    warnings[code] = ("translation left English words; used the plain summary" if fallback
+                                      else "translation left English words: " + ", ".join(_english_left(texts[code])[:8]))
+                    log.warning("digest %s: %s", code, warnings[code])
             except Exception as e:  # one language failing must not lose the others
                 errors[code] = _why(e)
                 log.warning("digest in %s failed: %s", code, errors[code])
