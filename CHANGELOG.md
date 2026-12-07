@@ -9,6 +9,8 @@ stored with every result (`engine_version` in `results/*/latest.json`).
 - Security: markdown links in the digest and rationale can no longer inject `javascript:`/`data:` URLs or break
 - Security: `http.get` now refuses non-http(s) URLs, follows at most 5 redirects and re-checks the scheme on
 - CI: GitHub Actions are pinned by commit SHA (supply chain), and `propose` validates its `n` input as a
+- Digest: the number guard now ignores non-breaking spaces (U+202F/U+00A0), so correct numbers
+  from the model no longer produce false "not in the facts" warnings.
 - Digest: the translation now rewrites the whole text into the target language (only tickers
   and H-ids stay in Latin letters); if English words survive one corrective retry, the language falls
   back to the deterministic plain summary instead of publishing English.

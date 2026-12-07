@@ -52,8 +52,8 @@ _NUM = re.compile(r"\d[\d.,]*\s?%?")
 
 
 def _numbers(text: str) -> set[str]:
-    """Numeric tokens, spaces removed, so "1.5 %" and "1.5%" compare equal."""
-    return {m.group(0).replace(" ", "").rstrip(".,") for m in _NUM.finditer(text)}
+    """Numeric tokens, all whitespace removed, so "1.5 %", "1.5%" and "1.5\u202f%" compare equal."""
+    return {re.sub(r"\s+", "", m.group(0)).rstrip(".,") for m in _NUM.finditer(text)}
 
 
 def _invented(text: str, facts: str) -> list[str]:
