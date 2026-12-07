@@ -9,6 +9,11 @@ def test_numbers_compare_without_spaces():
     assert D._numbers("BTC +1.5 % and 0.2%") == {"1.5%", "0.2%"}
 
 
+def test_numbers_ignore_unicode_spaces():
+    assert D._numbers("BTC +2.0\u202f% and -2.76\u00a0%") == {"2.0%", "2.76%"}
+    assert D._invented("BTC +2.0\u202f%", "BTC +2.0%") == []
+
+
 def test_invented_numbers_are_reported():
     assert D._invented("BTC rose 42 % and 13 coins passed", "BTC rose 1.5 % on 13 coins") == ["42%"]
     assert D._invented("fees 0.2% vs 0.4 %", "fees 0.2 % vs 0.4 %") == []
