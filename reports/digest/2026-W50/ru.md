@@ -1,10 +1,9 @@
-Рынок показывает низкие затраты на финансирование Bitcoin и сильный страх среди трейдеров.  
+Последний снимок показывает, что затраты на финансирование Bitcoin слегка положительные, а рыночные настроения находятся на уровне экстремального страха.  
 
-- BTC funding carry, yield on capital (30 d, annualised, after costs) is +2.0 % and sits in the low band.  
-- USDT+USDC supply growth (30 d) is –2.76 % indicating contraction.  
-- Crypto Fear & Greed index reads 6, classified as extreme_fear.  
-- BTC is –34.4 % below its 200‑day average.  
-- BTC realised volatility (30 d, annualised) is 75 %, placed in the normal band.  
-- BTC net flow to exchanges over 7 days is –279,758 BTC, showing withdrawals.  
+- BTC финансирование, доходность капитала (30 д, годовая, после расходов) составляет +2.0 %, классифицировано как низкое.  
+- Рост предложения USDT+USDC (30 д) составляет -2.76 %, отмечено как сокращающееся.  
+- Индекс Crypto Fear & Greed показывает 6, помечен как extreme_fear.  
+- BTC находится на -34.4 % ниже своей 200‑дневной средней.  
+- Реализованная волатильность BTC (30 д, годовая) составляет 75 %, в нормальном диапазоне.  
 
-The tested hypotheses were locked before the test; one week of data is not proof either way.
+Сканирование охвата зафиксировало гипотезы перед тестированием; при 0 работ, 89 лучше и 106 хуже, результаты за одну неделю не являются доказательством в любую сторону.

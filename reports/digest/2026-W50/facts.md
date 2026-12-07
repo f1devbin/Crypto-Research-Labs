@@ -1,6 +1,6 @@
 # Regime watch
 
-Updated 2026-12-07 08:07 UTC
+Updated 2026-12-07 18:54 UTC
 
 | monitor | value | band |
 |---|---|---|
@@ -9,7 +9,7 @@ Updated 2026-12-07 08:07 UTC
 | Crypto Fear & Greed index | 6 | extreme_fear |
 | BTC vs its 200-day average | -34.4% | below |
 | BTC realised volatility (30 d, annualised) | 75% | normal |
-| BTC net flow to exchanges (7 days) | -279,758 BTC | withdrawals |
+| BTC net flow to exchanges (7 days) | +61,256 BTC | deposits |
 | H-020 rule today: BTC in or out of the market | 0 | rule_out |
 | Market breadth (coins above their 200-day average) | 0% | weak |
 | Everscale (EVER) vs its 50-day average | -49.2% | below |

@@ -1,10 +1,9 @@
-The market shows low funding costs for Bitcoin and strong fear among traders.  
+The latest snapshot shows funding costs for Bitcoin modestly positive and market sentiment at extreme fear.  
 
-- BTC funding carry, yield on capital (30 d, annualised, after costs) is +2.0 % and sits in the low band.  
-- USDT+USDC supply growth (30 d) is –2.76 % indicating contraction.  
-- Crypto Fear & Greed index reads 6, classified as extreme_fear.  
-- BTC is –34.4 % below its 200‑day average.  
-- BTC realised volatility (30 d, annualised) is 75 %, placed in the normal band.  
-- BTC net flow to exchanges over 7 days is –279,758 BTC, showing withdrawals.  
+- BTC funding carry, yield on capital (30 d, annualised, after costs) is +2.0 %, classified as low.  
+- USDT+USDC supply growth (30 d) is -2.76 %, marked as contracting.  
+- Crypto Fear & Greed index reads 6, labeled extreme_fear.  
+- BTC is -34.4 % below its 200‑day average.  
+- BTC realised volatility (30 d, annualised) stands at 75 %, in the normal band.  
 
-The tested hypotheses were locked before the test; one week of data is not proof either way.
+The coverage scan locked the hypotheses before testing; with 0 works, 89 better and 106 worse, the one‑week results do not constitute proof either way.

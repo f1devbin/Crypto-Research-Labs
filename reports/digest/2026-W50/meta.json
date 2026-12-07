@@ -13,6 +13,10 @@
  ],
  "errors": {},
  "warnings": {
-  "en": "numbers not in the facts after a retry: 2.0 %, 2.76 %, 279,758 , 30 , 34.4 %, 75 %, 7 "
+  "en": "numbers not in the facts after a retry: 2.0 %, 2.76 %, 30 , 34.4 %, 75 %",
+  "es": "translation left English words; used the plain summary",
+  "pt": "translation left English words; used the plain summary",
+  "tr": "translation left English words; used the plain summary",
+  "vi": "translation left English words; used the plain summary"
  }
 }

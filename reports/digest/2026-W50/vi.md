@@ -1,10 +1,12 @@
-Thị trường cho thấy chi phí tài trợ thấp cho Bitcoin và nỗi sợ mạnh mẽ trong giới giao dịch.  
+Xu hướng giảm: phần lớn tín hiệu hướng xuống, rủi ro cao hơn bình thường.
 
-- BTC funding carry, yield on capital (30 d, annualised, after costs) is +2.0 % and sits in the low band.  
-- USDT+USDC supply growth (30 d) is –2.76 % indicating contraction.  
-- Crypto Fear & Greed index reads 6, classified as extreme_fear.  
-- BTC is –34.4 % below its 200‑day average.  
-- BTC realised volatility (30 d, annualised) is 75 %, placed in the normal band.  
-- BTC net flow to exchanges over 7 days is –279,758 BTC, showing withdrawals.  
+▼ Bitcoin thấp hơn trung bình 200 ngày 34.4%: xu hướng dài hạn đang giảm.
+▼ 0/13 coin đang trên trung bình 200 ngày: đa số coin đang giảm.
+• Biến động giá bình thường với crypto (75% mỗi năm).
+• Tâm lý: 6/100, cực kỳ sợ hãi. Chỉ sợ hãi thôi chưa phải lý do để mua: làm tín hiệu thời điểm, nó không giúp ích trong các kiểm tra của chúng tôi.
+▼ Tiền đang rút ra: nguồn cung stablecoin giảm 2.8% trong 30 ngày.
+▼ Quy tắc duy nhất đã vượt qua kiểm tra (H-020) đang đứng ngoài: lượng bitcoin chuyển lên sàn cao bất thường, điều mà trước đây thường xảy ra trước các đợt giảm.
 
-The tested hypotheses were locked before the test; one week of data is not proof either way.
+Trong các đợt giảm trước đây, các quy tắc xu hướng đã kiểm tra phần lớn đứng ngoài thị trường và lỗ ít hơn so với nắm giữ. Đã từng có những đợt giảm 50% và hơn.
+
+Đây là bản tóm tắt dữ liệu, không phải lời khuyên đầu tư. Các quy luật trong quá khứ có thể ngừng hiệu quả.
