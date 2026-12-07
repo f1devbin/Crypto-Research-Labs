@@ -1,0 +1,33 @@
+id: H-041
+title: 'Fast/slow SMA cross: long when 10‑day SMA > 30‑day SMA — Gate.io coins (EVER, GRAM)'
+status: draft
+family: trend
+created: '2026-12-02'
+author: llm:openai/gpt-oss-120b
+retest_every_days: 90
+rationale: 'Gate.io line of H-040 (rule 7: the Gate coins are tested on their own line, with Gate''s fee
+  0.2 % and slippage 0.2 % per side, from 2023-03-13 when all of them have prices; long/flat, as Gate
+  spot cannot short). A short‑term SMA crossing above a longer‑term SMA signals a shift to bullish momentum;
+  the 10/30 combo balances responsiveness and noise.'
+spec:
+  kind: timing_rule
+  rule:
+    type: sma_cross
+    fast: 10
+    slow: 30
+  mode: long_flat
+  fee: 0.004
+  universe:
+  - EVERUSDT
+  - GRAMUSDT
+  periods:
+  - name: gate
+    start: '2023-03-13'
+  significance:
+    method: circular_shift
+    n: 2000
+    alpha: 0.0038
+  criterion:
+    min_wins:
+      gate: 1
+    require_significance: true
