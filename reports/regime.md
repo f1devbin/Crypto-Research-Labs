@@ -1,15 +1,15 @@
 # Regime watch
 
-Updated 2026-12-07 18:54 UTC
+Updated 2026-12-14 14:02 UTC
 
 | monitor | value | band |
 |---|---|---|
-| BTC funding carry, yield on capital (30 d, annualised, after costs) | +2.0% | low |
-| USDT+USDC supply growth (30 d) | -2.76% | contracting |
+| BTC funding carry, yield on capital (30 d, annualised, after costs) | +1.5% | low |
+| USDT+USDC supply growth (30 d) | -1.03% | contracting |
 | Crypto Fear & Greed index | 6 | extreme_fear |
-| BTC vs its 200-day average | -34.4% | below |
-| BTC realised volatility (30 d, annualised) | 75% | normal |
-| BTC net flow to exchanges (7 days) | +61,256 BTC | deposits |
-| H-020 rule today: BTC in or out of the market | 0 | rule_out |
+| BTC vs its 200-day average | -31.8% | below |
+| BTC realised volatility (30 d, annualised) | 83% | stressed |
+| BTC net flow to exchanges (7 days) | -335,823 BTC | withdrawals |
+| H-020 rule today: BTC in or out of the market | 1 | rule_in |
 | Market breadth (coins above their 200-day average) | 0% | weak |
-| Everscale (EVER) vs its 50-day average | -49.2% | below |
+| Everscale (EVER) vs its 50-day average | -41.4% | below |
