@@ -332,6 +332,39 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 """
 
 
+LANG_SCRIPT = """
+(function(){
+var supported=["en","ru","es","pt","tr","vi","zh"];
+function norm(c){c=(c||"").toLowerCase();return c.indexOf("zh")===0?"zh":c.split("-")[0];}
+var cur=norm(document.documentElement.getAttribute("lang"));
+var ua=navigator.userAgent||"";
+if(/bot|crawler|spider|slurp|bingpreview|googlebot|yandex|baidu|duckduck|lighthouse|pagespeed|facebookexternalhit|twitterbot/i.test(ua)||navigator.webdriver)return;
+var pref=null;
+try{pref=localStorage.getItem("crl_lang")}catch(e){}
+if(pref&&supported.indexOf(pref)<0)pref=null;
+if(!pref){
+ var list=navigator.languages||[navigator.language||"en"];
+ for(var i=0;i<list.length;i++){var c=norm(list[i]);if(supported.indexOf(c)>=0){pref=c;break}}
+ if(!pref)pref="en";
+}
+if(cur!=="en"||pref==="en")return;
+var links=document.querySelectorAll('link[rel="alternate"][hreflang]'),target=null;
+for(var j=0;j<links.length;j++){if(norm(links[j].getAttribute("hreflang"))===pref){target=links[j];break}}
+if(!target)return;
+var url=new URL(target.href,location.href);
+if(url.pathname===location.pathname)return;
+url.search=location.search;url.hash=location.hash;
+location.replace(url.href);
+})();
+document.addEventListener("click",function(ev){
+ var a=ev.target&&ev.target.closest?ev.target.closest("a[data-lang]"):null;
+ if(!a)return;
+ var c=a.getAttribute("data-lang");
+ if(["en","ru","es","pt","tr","vi","zh"].indexOf(c)>=0){try{localStorage.setItem("crl_lang",c)}catch(e){}}
+});
+"""
+
+
 def _safe_json(obj) -> str:
     """JSON that can sit inside <script> without closing it."""
     return json.dumps(obj, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
@@ -483,6 +516,7 @@ def page(*, lang: str, hid: str | None, base: str, title: str, description: str,
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script defer src="{root}lang.js"></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
@@ -546,7 +580,7 @@ def header(lang: str, hid: str | None, generated: str) -> str:
         target = up + page_path(c, hid).replace("index.html", "")
         target = target or "./"
         cur = ' aria-current="page"' if c == lang else ""
-        langs.append(f'<a href="{e(target)}" hreflang="{hl}" lang="{hl}"{cur}>{e(name)}</a>')
+        langs.append(f'<a href="{e(target)}" data-lang="{c}" hreflang="{hl}" lang="{hl}"{cur}>{e(name)}</a>')
     here = _section_of(hid)
     items = "".join(f'<a href="{home}{key}.html"{" aria-current=page" if key == here else ""}>{e(t(lang, label))}</a>'
                     for key, label in NAV)

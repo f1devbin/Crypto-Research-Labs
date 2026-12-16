@@ -6,6 +6,9 @@ stored with every result (`engine_version` in `results/*/latest.json`).
 ## [Unreleased]
 
 ### Fixed
+- Dashboard: English pages now redirect a first-time visitor to their browser language when we have it
+  (ru/es/pt/tr/vi/zh), preserving the path, query and hash; crawlers are skipped and an explicit
+  language-switcher choice is remembered in localStorage.
 - Security: markdown links in the digest and rationale can no longer inject `javascript:`/`data:` URLs or break
 - Security: `http.get` now refuses non-http(s) URLs, follows at most 5 redirects and re-checks the scheme on
 - CI: GitHub Actions are pinned by commit SHA (supply chain), and `propose` validates its `n` input as a
