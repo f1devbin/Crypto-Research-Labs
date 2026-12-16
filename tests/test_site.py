@@ -208,3 +208,17 @@ def test_digest_page_shows_model_written_weeks(tmp_path, monkeypatch):
     es = (out / "es" / "digest.html").read_text(encoding="utf-8")
     assert "Calm market." in es and "se muestra en inglés" in es
     assert "Недельная сводка: 2026-10-12 – 2026-10-18" in (out / "ru" / "index.html").read_text(encoding="utf-8")
+
+
+def test_language_redirect_assets_and_links(tmp_path):
+    import datetime as _dt
+    store = MemoryStore({s: random_walk(seed=i, start="2017-08-17", n=3350) for i, s in enumerate(SYMBOLS)})
+    out = site.build(store, tmp_path / "_site", _dt.datetime(2026, 10, 21, tzinfo=_dt.timezone.utc), "https://x.test/")
+    js = (out / "lang.js").read_text(encoding="utf-8")
+    assert "navigator.languages" in js and "localStorage" in js and "data-lang" in js
+    assert "googlebot|yandex" in js and "location.replace" in js and "url.search=location.search" in js
+    en = (out / "index.html").read_text(encoding="utf-8")
+    assert '<script defer src="lang.js"></script>' in en
+    assert 'data-lang="ru"' in en and 'data-lang="zh"' in en
+    ru = (out / "ru" / "index.html").read_text(encoding="utf-8")
+    assert '<script defer src="../lang.js"></script>' in ru

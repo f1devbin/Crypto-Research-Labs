@@ -507,6 +507,7 @@ def build(store: DataStore | None = None, out_dir: Path = SITE_DIR, now: dt.date
     _w(out_dir / "sitemap.xml", H.sitemap(base, entries))
     _w(out_dir / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
     _w(out_dir / "charts.js", H.CHART_SCRIPT)
+    _w(out_dir / "lang.js", H.LANG_SCRIPT)
     _w(out_dir / "sort.js", H.SORT_SCRIPT)
     _w(out_dir / "ui.js", H.UI_SCRIPT)
     _w(out_dir / "favicon.svg", H.FAVICON)
