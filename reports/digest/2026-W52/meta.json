@@ -1,0 +1,21 @@
+{
+ "week": "2026-W52",
+ "date": "2026-12-21",
+ "model": "openai/gpt-oss-120b",
+ "languages": [
+  "en",
+  "es",
+  "pt",
+  "ru",
+  "tr",
+  "vi",
+  "zh"
+ ],
+ "errors": {},
+ "warnings": {
+  "ru": "translation left English words; used the plain summary",
+  "es": "translation left English words; used the plain summary",
+  "pt": "translation left English words; used the plain summary",
+  "vi": "translation left English words; used the plain summary"
+ }
+}

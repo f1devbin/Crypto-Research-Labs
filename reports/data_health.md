@@ -1,22 +1,22 @@
 # Data health
 
-Checked 2026-12-14 14:02 UTC
+Checked 2026-12-21 05:39 UTC
 
 | source | files | missing | errors |
 |---|---|---|---|
-| klines ADAUSDT | 117 | 0 | — |
-| klines BNBUSDT | 122 | 0 | — |
-| klines BTCUSDT | 125 | 0 | — |
-| klines DOGEUSDT | 102 | 0 | — |
-| klines ETHUSDT | 125 | 0 | — |
+| klines ADAUSDT | 124 | 0 | — |
+| klines BNBUSDT | 129 | 0 | — |
+| klines BTCUSDT | 132 | 0 | — |
+| klines DOGEUSDT | 109 | 0 | — |
+| klines ETHUSDT | 132 | 0 | — |
 | klines EVERUSDT (gate) | 5 | 0 | — |
 | klines GRAMUSDT (gate) | 4 | 0 | — |
-| klines LINKUSDT | 108 | 0 | — |
-| klines LTCUSDT | 121 | 0 | — |
-| klines SOLUSDT | 89 | 0 | — |
-| klines TRXUSDT | 115 | 0 | — |
-| klines XLMUSDT | 116 | 0 | — |
-| klines XRPUSDT | 116 | 0 | — |
+| klines LINKUSDT | 115 | 0 | — |
+| klines LTCUSDT | 128 | 0 | — |
+| klines SOLUSDT | 96 | 0 | — |
+| klines TRXUSDT | 122 | 0 | — |
+| klines XLMUSDT | 123 | 0 | — |
+| klines XRPUSDT | 123 | 0 | — |
 | etf_flow_btc | 1 | 0 | — |
 | exchange flows (Coin Metrics) | 1 | 0 | — |
 | fear_greed | 1 | 0 | — |
