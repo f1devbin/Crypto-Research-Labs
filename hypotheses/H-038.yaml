@@ -1,0 +1,42 @@
+id: H-038
+title: Long only when the Fear & Greed index is 20 or lower (extreme fear)
+status: draft
+family: sentiment
+created: '2027-01-01'
+author: llm:openai/gpt-oss-120b
+retest_every_days: 90
+rationale: Extreme fear often precedes market rebounds; staying out when sentiment is high and entering
+  when fear is acute may capture upside while avoiding overbought periods.
+spec:
+  kind: timing_rule
+  rule:
+    type: feature_threshold
+    feature: fear_greed
+    threshold: 20
+    long_when: below
+    lag: 1
+  mode: long_flat
+  fee: 0.001
+  universe:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+  - BNBUSDT
+  - XRPUSDT
+  - ADAUSDT
+  - LTCUSDT
+  - LINKUSDT
+  - DOGEUSDT
+  - XLMUSDT
+  - TRXUSDT
+  periods:
+  - name: oos
+    start: '2022-01-01'
+  significance:
+    method: circular_shift
+    n: 2000
+    alpha: 0.0038
+  criterion:
+    min_wins:
+      oos: 1
+    require_significance: true
