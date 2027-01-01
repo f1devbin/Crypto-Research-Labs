@@ -1,0 +1,35 @@
+id: H-039
+title: Long only when the Fear & Greed index is 20 or lower (extreme fear) — Gate.io coins (EVER, GRAM)
+status: draft
+family: sentiment
+created: '2027-01-01'
+author: llm:openai/gpt-oss-120b
+retest_every_days: 90
+rationale: 'Gate.io line of H-038 (rule 7: the Gate coins are tested on their own line, with Gate''s fee
+  0.2 % and slippage 0.2 % per side, from 2023-03-13 when all of them have prices; long/flat, as Gate
+  spot cannot short). Extreme fear often precedes market rebounds; staying out when sentiment is high
+  and entering when fear is acute may capture upside while avoiding overbought periods.'
+spec:
+  kind: timing_rule
+  rule:
+    type: feature_threshold
+    feature: fear_greed
+    threshold: 20
+    long_when: below
+    lag: 1
+  mode: long_flat
+  fee: 0.004
+  universe:
+  - EVERUSDT
+  - GRAMUSDT
+  periods:
+  - name: gate
+    start: '2023-03-13'
+  significance:
+    method: circular_shift
+    n: 2000
+    alpha: 0.0038
+  criterion:
+    min_wins:
+      gate: 1
+    require_significance: true
